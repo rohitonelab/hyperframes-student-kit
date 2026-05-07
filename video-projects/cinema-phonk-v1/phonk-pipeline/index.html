@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Automated Phonk Transition</title>
+</head>
+<body>
+<div data-composition-id="phonk-transition-1778086344991" data-width="1080" data-height="1920" data-start="0" data-duration="16" data-fps="24">
+
+  <!-- TRACK 0 — Background Video (Clip A → Clip B) -->
+  <video id="clip-a" class="clip" data-start="0" data-duration="8" data-track-index="0" src="clipA_1778086339148.mp4" muted playsinline></video>
+  <video id="clip-b" class="clip" data-start="8" data-duration="8" data-track-index="0" src="clipB_1778086339148.mp4" muted playsinline></video>
+
+  <!-- TRACK 1 — White Flash -->
+  <div id="impact-flash" class="clip" data-start="7.0" data-duration="2.0" data-track-index="1"></div>
+
+  <!-- TRACK 2 — Prop Overlay -->
+  <div id="prop-container" class="clip" data-start="7.0" data-duration="2.0" data-track-index="2">
+    <img id="prop-img" src="table_nobg.png" alt="prop" />
+  </div>
+
+  <!-- TRACK 3 — Radial Glow -->
+  <div id="glow-burst" class="clip" data-start="7.5" data-duration="1.5" data-track-index="3"></div>
+
+  <style>
+    [data-composition-id="phonk-transition-1778086344991"] { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #clip-a, #clip-b { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+    #impact-flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #fff; opacity: 0; z-index: 10; pointer-events: none; }
+    #prop-container {
+      position: absolute;
+      top: 69%;
+      left: 44.4%;
+      z-index: 20;
+      width: 500px; 
+      pointer-events: none;
+    }
+    #prop-img { width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.8)); }
+    #glow-burst {
+      position: absolute;
+      top: 69%;
+      left: 44.4%;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 100, 0, 0.9) 0%, rgba(255, 0, 0, 0.4) 30%, transparent 70%);
+      mix-blend-mode: screen;
+      opacity: 0; z-index: 15; pointer-events: none;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.set("#prop-container", { xPercent: -50, yPercent: -50 }, 0);
+    tl.set("#glow-burst", { xPercent: -50, yPercent: -50 }, 0);
+
+    // 1. Spawn
+    tl.fromTo("#prop-container", {
+      scale: 0, rotation: -180, opacity: 0, x: 60, y: -365
+    }, {
+      scale: 1.6, rotation: -10, opacity: 1, x: 60, y: -365,
+      duration: 0.3, ease: "back.out(1.5)"
+    }, 7.1);
+
+    // 2. Hang (7.4s)
+    tl.to("#prop-container", {
+      scale: 1.8, rotation: 0, duration: 0.2, ease: "power1.inOut"
+    }, 7.4);
+
+    // 3. Snap down (7.6s)
+    tl.to("#prop-container", {
+      scale: 1.0, x: 0, y: 0, duration: 0.2, ease: "power4.in"
+    }, 7.6);
+
+    // 4. Impact Effects (7.8s)
+    tl.to("[data-composition-id='phonk-transition-1778086344991']", {
+      keyframes: [ { x: -25, y: 15 }, { x: 20, y: -20 }, { x: -15, y: -10 }, { x: 10, y: 15 }, { x: 0, y: 0 } ],
+      duration: 0.15, ease: "none",
+    }, 7.8);
+
+    tl.fromTo("#prop-container", {
+      filter: "drop-shadow(15px 0px 0px rgba(255,0,0,0.9)) drop-shadow(-15px 0px 0px rgba(0,255,255,0.9))"
+    }, {
+      filter: "drop-shadow(0 30px 60px rgba(0,0,0,0.8))", duration: 0.2, ease: "power2.out"
+    }, 7.8);
+
+    tl.to("#impact-flash", { opacity: 0.9, duration: 0.03, ease: "power4.in" }, 7.77);
+    tl.to("#impact-flash", { opacity: 0, duration: 0.2, ease: "expo.out" }, 7.8);
+
+    tl.to("#glow-burst", { opacity: 1, scale: 1.5, duration: 0.05, ease: "power4.out" }, 7.8);
+    tl.to("#glow-burst", { opacity: 0, scale: 3.0, duration: 0.4, ease: "power2.out" }, 7.85);
+
+    // Fade out
+    tl.to("#prop-container", { opacity: 0, duration: 0.1 }, 8.0);
+
+    window.__timelines["phonk-transition-1778086344991"] = tl;
+  </script>
+</div>
+</body>
+</html>

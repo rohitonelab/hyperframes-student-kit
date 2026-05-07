@@ -1,0 +1,8 @@
+{
+  "composition": "index.html",
+  "assets": "assets",
+  "render": {
+    "output": "renders",
+    "quality": "standard"
+  }
+}
